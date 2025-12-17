@@ -58,7 +58,7 @@ class CarDealerApp(ctk.CTk): # kod för graphical user interface
         self.tree = ttk.Treeview(frame, columns=FIELDNAMES, show="headings", selectmode="browse")
 
         for col in FIELDNAMES:
-            # Use closure default to bind correct column name
+            # lägga till rubriker och sorteringsfunktion
             self.tree.heading(col, text=col.upper(), command=lambda c=col: self.sort_by(c))
             self.tree.column(col, width=130)
 
@@ -138,17 +138,17 @@ class CarDealerApp(ctk.CTk): # kod för graphical user interface
             messagebox.showwarning("No Selection", "Select a car to edit.")
             return
 
-        # Get ID from selected row values
+        # fetch id för rad
         values = self.tree.item(sel[0])["values"]
         if not values:
             messagebox.showerror("Error", "Selected row is empty.")
             return
         selected_id = str(values[0])
 
-        # Find the car in self.data by id (use string comparison for safety)
+        # hitta bil i data med matchande id
         for car in self.data:
             if str(car.get("id", "")) == selected_id:
-                # Pass the actual car dict (not a shallow zip copy), so editor can reference original id
+                # öppna redigeringsfönster
                 CarEditor(self, "Edit Car", car)
                 return
 
@@ -165,7 +165,7 @@ class CarDealerApp(ctk.CTk): # kod för graphical user interface
         if not values:
             messagebox.showerror("Error", "Selected row is empty.")
             return
-        car_id = str(values[0])  # ID is the first value
+        car_id = str(values[0])  # ifalls id är sträng
         
         #bekräfta ta bort
         result = messagebox.askyesno("Confirm Delete", f"Are you sure you want to delete car with ID: {car_id}?")
