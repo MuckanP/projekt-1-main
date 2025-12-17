@@ -5,7 +5,7 @@
 import csv 
 import os
 
-CSV_FILE = "cars.csv"  # CSV filens namn
+CSV_FILE = "cars.csv"  # csv filens namn
 FIELDNAMES = ["id", "make", "model", "year", "odometer", "hp", "torque", "price"]
 
 def load_csv(filename): #laddar in csv filen
@@ -33,7 +33,7 @@ def load_csv(filename): #laddar in csv filen
                 if idx < len(row):
                     entry[header] = row[idx].strip()
                 else:
-                    entry[header] = ""      # missing value
+                    entry[header] = ""      # ifall värde saknas i raden
 
             # ser till att alla FIELDNAMES finns med 
             for k in FIELDNAMES:

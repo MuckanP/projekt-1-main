@@ -13,3 +13,9 @@ id,make,model,year,odometer,hp,torque,price
 13,Volkswagen,Golf Mk3,1996,300000 km,130 hp,140 Nm,3000 $
 14,Honda,Prelude S,1997,220000 km,195 hp,155 Nm,4000 $
 15,BMW,Isetta,1953,50000 km,15 hp,20 Nm,100000 $
+16,Ford,Model T,1925,80000 km,20 hp,40 Nm,1500000 $
+11,Ford,Mustang,2018,15000 km,310 hp,350 Nm,26000 $
+17,Chevrolet,Camaro,2019,12000 km,275 hp,295 Nm,28000 $
+18,Dodge,Challenger,2020,10000 km,305 hp,370 Nm,30000 $
+19,Tesla,Model 3,2021,8000 km,283 hp,307 Nm,35000 $
+20,Ford,F-150,2019,20000 km,290 hp,352 Nm,40000 $

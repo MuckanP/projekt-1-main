@@ -39,16 +39,16 @@ class CarEditor(ctk.CTkToplevel):
 
         for field in FIELDNAMES:
             raw = self.inputs[field].get().strip()
-            # For id and year we keep as-is (string), for numeric fields we add suffixes if needed
+            # för id och år ska inte suffix läggas till, endast för hp, torque, price och odometer
             new_data[field] = auto_suffix(field, raw) if field in ("hp", "torque", "price", "odometer") else raw
 
         if not all(str(v).strip() for v in new_data.values()):
             messagebox.showwarning("Missing Data", "All fields must be filled.")
             return
 
-        # If editing: replace the correct item by matching original_id (so changing ID still works)
+        # ifall redigering, uppdatera existerande bil
         if self.car:
-            # find index by original_id (fallback to current id)
+            # hitta indext av bilen som redigeras via original_id
             lookup_id = self.original_id if self.original_id is not None else new_data.get("id", "")
             updated = False
             for i, c in enumerate(self.master.data):
